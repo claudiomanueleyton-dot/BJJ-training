@@ -1,5 +1,5 @@
 (()=>{
-const done=p=>p.completionStatus==='completed';
+const done=p=>(p.completionStatus==='completed'||p.completionStatus==='legacy'||!p.completionStatus);
 const group=()=>[...db.plans.filter(p=>p.mode==='Grupp'),...(db.groupFitness||[])];
 const host=document.createElement('div');host.className='card';$('planner').prepend(host);
 const fitnessHost=document.createElement('div');fitnessHost.className='card';$('groupfitness').prepend(fitnessHost);
